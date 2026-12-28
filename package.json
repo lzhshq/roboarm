@@ -7,6 +7,9 @@
     "test": "node --test browser-check/test/*.test.js",
     "dev": "vite browser-check --host 0.0.0.0",
     "build": "vite build",
+    "experiment:fr3-torque": "node experiments/fr3-torque-baseline.mjs",
+    "experiment:fr3-base-map": "node experiments/derive-fr3-base-parameter-map.mjs && node experiments/render-fr3-base-parameter-derivation.mjs",
+    "experiment:fr3-identify": "node experiments/fr3-excitation-identification.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "keywords": [],

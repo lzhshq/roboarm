@@ -2,7 +2,6 @@ import loadMujoco from '@mujoco/mujoco';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
-import './guide.js';
 
 const jointNames = Array.from({ length: 7 }, (_, index) => `fr3_joint${index + 1}`);
 const radiansToDegrees = 180 / Math.PI;

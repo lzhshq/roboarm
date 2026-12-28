@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="在浏览器中操控 Franka Research 3 七轴机械臂。" />
+    <title>FR3 与仿真模型 · RoboArm</title>
+  </head>
+  <body>
+    <div class="site-shell guide-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="返回 RoboArm 首页">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span class="brand-name">RoboArm</span>
+        </a>
+        <a class="header-cta" href="./#roadmap">返回课程目录 <span aria-hidden="true">↗</span></a>
+      </header>
+      <main id="unit-01" class="chapter-board chapter-first section-wrap">
+        <div class="chapter-board-head">
+          <span class="chapter-board-number">01</span>
+          <div><h1>FR3 与仿真模型</h1><p>拖动关节滑块，观察七轴机械臂如何改变姿态。</p></div>
+        </div>
+          <div class="simulation-layout" aria-label="FR3 仿真与关节控制">
+            <div class="viewport-panel"><div class="viewport-toolbar"><span><i></i>三维视图</span><span>拖动旋转 <b>·</b> 滚轮缩放</span></div><div id="viewport" class="viewport" aria-label="FR3 完整三维模型视图"></div><div class="viewport-caption"><span>FR3 七轴动力学模型</span><span id="runtime-status" class="status status-loading" role="status">正在加载 MuJoCo…</span></div><div id="error-panel" class="error-panel" hidden></div></div>
+            <aside class="control-panel"><div class="panel-heading"><div><p class="eyebrow">关节位置控制</p><h3>目标关节角</h3></div><span class="unit">deg</span></div><div id="joint-controls" class="joint-controls" aria-live="polite"><p class="muted">等待模型加载…</p></div><div class="button-row"><button id="play-button" class="button button-primary" type="button" disabled>暂停仿真</button><button id="step-button" class="button" type="button" disabled>单步</button><button id="reset-button" class="button" type="button" disabled>复位</button></div><div class="readout-grid"><div class="readout"><span class="readout-label">仿真时间</span><strong id="simulation-time">—</strong></div><div class="readout"><span class="readout-label">关节 / 执行器</span><strong id="model-counts">—</strong></div></div><p class="panel-note">当前已验证模型加载、关节目标控制、暂停、单步和复位。算法实验会在对应单元逐步加入。</p></aside>
+          </div>
+      </main>
+      <footer class="site-footer"><a href="./">RoboArm</a><span>FR3 关节操控</span></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

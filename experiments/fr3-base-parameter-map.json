@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "model": "FR3 7-DoF without gripper",
+  "modelXmlSha256": "8a2d8fdc9dd73b1226ca34de5517e7c7eb08b850b68c3d36d9e93b1b183b9b86",
+  "standardParameterCount": 91,
+  "baseParameterCount": 62,
+  "method": "Column-scaled rank-revealing modified Gram-Schmidt on 1500 deterministic random states, followed by least-squares relations between all standard columns and the fixed independent-column basis.",
+  "rankTolerance": 1e-9,
+  "rankConditionEstimate": 2.029264863422835,
+  "selectedColumns": [
+    40,
+    82,
+    85,
+    90,
+    19,
+    80,
+    77,
+    86,
+    75,
+    49,
+    83,
+    88,
+    57,
+    15,
+    33,
+    48,
+    17,
+    18,
+    47,
+    76,
+    62,
+    79,
+    72,
+    61,
+    67,
+    24,
+    69,
+    27,
+    68,
+    11,
+    25,
+    38,
+    28,
+    65,
+    41,
+    37,
+    55,
+    42,
+    45,
+    58,
+    52,
+    59,
+    39,
+    51,
+    14,
+    31,
+    64,
+    29,
+    35,
+    21,
+    12,
+    66,
+    44,
+    54,
+    34,
+    89,
+    84,
+    87,
+    71,
+    78,
+    81,
+    74
+  ],
+  "standardLabels": [
+    {
+      "body": "fr3_link1",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "m",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "hx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "hy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "hz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Ixx",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Iyy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Izz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Ixy",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Ixz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "Iyz",
+      "kind": "inertia"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link1",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link2",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link3",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link4",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link5",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link6",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "armature",
+      "kind": "armature"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "viscous",
+      "kind": "viscous"
+    },
+    {
+      "body": "fr3_link7",
+      "parameter": "coulomb",
+      "kind": "coulomb"
+    }
+  ],
+  "baseParameters": [
+    {
+      "index": 1,
+      "pivotColumn": 40,
+      "terms": [
+        {
+          "standardColumn": 32,
+          "coefficient": 2.604166666667
+        },
+        {
+          "standardColumn": 40,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": 2.604166666667
+        },
+        {
+          "standardColumn": 50,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "pivotColumn": 82,
+      "terms": [
+        {
+          "standardColumn": 82,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "pivotColumn": 85,
+      "terms": [
+        {
+          "standardColumn": 85,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "pivotColumn": 90,
+      "terms": [
+        {
+          "standardColumn": 90,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "pivotColumn": 19,
+      "terms": [
+        {
+          "standardColumn": 19,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "pivotColumn": 80,
+      "terms": [
+        {
+          "standardColumn": 80,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "pivotColumn": 77,
+      "terms": [
+        {
+          "standardColumn": 77,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "pivotColumn": 86,
+      "terms": [
+        {
+          "standardColumn": 86,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "pivotColumn": 75,
+      "terms": [
+        {
+          "standardColumn": 75,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "pivotColumn": 49,
+      "terms": [
+        {
+          "standardColumn": 49,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "pivotColumn": 83,
+      "terms": [
+        {
+          "standardColumn": 83,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "pivotColumn": 88,
+      "terms": [
+        {
+          "standardColumn": 88,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "pivotColumn": 57,
+      "terms": [
+        {
+          "standardColumn": 57,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 63,
+          "coefficient": 0.088
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "pivotColumn": 15,
+      "terms": [
+        {
+          "standardColumn": 6,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 15,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 70,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "pivotColumn": 33,
+      "terms": [
+        {
+          "standardColumn": 22,
+          "coefficient": -1
+        },
+        {
+          "standardColumn": 33,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "pivotColumn": 48,
+      "terms": [
+        {
+          "standardColumn": 48,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "pivotColumn": 17,
+      "terms": [
+        {
+          "standardColumn": 17,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "pivotColumn": 18,
+      "terms": [
+        {
+          "standardColumn": 18,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "pivotColumn": 47,
+      "terms": [
+        {
+          "standardColumn": 47,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "pivotColumn": 76,
+      "terms": [
+        {
+          "standardColumn": 76,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "pivotColumn": 62,
+      "terms": [
+        {
+          "standardColumn": 62,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "pivotColumn": 79,
+      "terms": [
+        {
+          "standardColumn": 79,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "pivotColumn": 72,
+      "terms": [
+        {
+          "standardColumn": 72,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "pivotColumn": 61,
+      "terms": [
+        {
+          "standardColumn": 61,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "pivotColumn": 67,
+      "terms": [
+        {
+          "standardColumn": 67,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "pivotColumn": 24,
+      "terms": [
+        {
+          "standardColumn": 16,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 20,
+          "coefficient": 0.099856
+        },
+        {
+          "standardColumn": 23,
+          "coefficient": 0.632
+        },
+        {
+          "standardColumn": 24,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 26,
+          "coefficient": -1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": 0.09304975
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": -0.2423170572917
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": -0.2423170572917
+        },
+        {
+          "standardColumn": 73,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "pivotColumn": 69,
+      "terms": [
+        {
+          "standardColumn": 69,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "pivotColumn": 27,
+      "terms": [
+        {
+          "standardColumn": 22,
+          "coefficient": 0.0825
+        },
+        {
+          "standardColumn": 27,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "pivotColumn": 68,
+      "terms": [
+        {
+          "standardColumn": 68,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "pivotColumn": 11,
+      "terms": [
+        {
+          "standardColumn": 11,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "pivotColumn": 25,
+      "terms": [
+        {
+          "standardColumn": 16,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 20,
+          "coefficient": 0.099856
+        },
+        {
+          "standardColumn": 23,
+          "coefficient": 0.632
+        },
+        {
+          "standardColumn": 25,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": 0.10666225
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": -0.2777662760417
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": -0.2777662760417
+        },
+        {
+          "standardColumn": 73,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "pivotColumn": 38,
+      "terms": [
+        {
+          "standardColumn": 38,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "pivotColumn": 28,
+      "terms": [
+        {
+          "standardColumn": 28,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "pivotColumn": 65,
+      "terms": [
+        {
+          "standardColumn": 56,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": 0.007743999999999
+        },
+        {
+          "standardColumn": 65,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "pivotColumn": 41,
+      "terms": [
+        {
+          "standardColumn": 41,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "pivotColumn": 37,
+      "terms": [
+        {
+          "standardColumn": 32,
+          "coefficient": -0.08250000000001
+        },
+        {
+          "standardColumn": 37,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "pivotColumn": 55,
+      "terms": [
+        {
+          "standardColumn": 46,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 55,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": 0.007744000000001
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "pivotColumn": 42,
+      "terms": [
+        {
+          "standardColumn": 42,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 53,
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "pivotColumn": 45,
+      "terms": [
+        {
+          "standardColumn": 32,
+          "coefficient": -0.401724609375
+        },
+        {
+          "standardColumn": 36,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": 0.366275390625
+        },
+        {
+          "standardColumn": 45,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "pivotColumn": 58,
+      "terms": [
+        {
+          "standardColumn": 58,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "pivotColumn": 52,
+      "terms": [
+        {
+          "standardColumn": 52,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 63,
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "pivotColumn": 59,
+      "terms": [
+        {
+          "standardColumn": 59,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "pivotColumn": 39,
+      "terms": [
+        {
+          "standardColumn": 39,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "pivotColumn": 51,
+      "terms": [
+        {
+          "standardColumn": 51,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": 0.088
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "pivotColumn": 14,
+      "terms": [
+        {
+          "standardColumn": 6,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 14,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 16,
+          "coefficient": -1
+        },
+        {
+          "standardColumn": 70,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 73,
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "pivotColumn": 31,
+      "terms": [
+        {
+          "standardColumn": 31,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": 0.21484375
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": 0.21484375
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "pivotColumn": 64,
+      "terms": [
+        {
+          "standardColumn": 56,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": 0.007744
+        },
+        {
+          "standardColumn": 64,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "pivotColumn": 29,
+      "terms": [
+        {
+          "standardColumn": 29,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "pivotColumn": 35,
+      "terms": [
+        {
+          "standardColumn": 26,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": 0.00680625
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": -0.03544921875001
+        },
+        {
+          "standardColumn": 35,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": -0.03544921875001
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "pivotColumn": 21,
+      "terms": [
+        {
+          "standardColumn": 21,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": 0.0825
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": -0.21484375
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": -0.21484375
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "pivotColumn": 12,
+      "terms": [
+        {
+          "standardColumn": 12,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 20,
+          "coefficient": -0.316
+        },
+        {
+          "standardColumn": 23,
+          "coefficient": -1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": -0.316
+        },
+        {
+          "standardColumn": 32,
+          "coefficient": 0.8229166666667
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": 0.8229166666667
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "pivotColumn": 66,
+      "terms": [
+        {
+          "standardColumn": 66,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "pivotColumn": 44,
+      "terms": [
+        {
+          "standardColumn": 32,
+          "coefficient": -0.401724609375
+        },
+        {
+          "standardColumn": 36,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 43,
+          "coefficient": 0.366275390625
+        },
+        {
+          "standardColumn": 44,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 46,
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "pivotColumn": 54,
+      "terms": [
+        {
+          "standardColumn": 46,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 54,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 56,
+          "coefficient": -1
+        },
+        {
+          "standardColumn": 60,
+          "coefficient": -0.007743999999999
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "pivotColumn": 34,
+      "terms": [
+        {
+          "standardColumn": 26,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 30,
+          "coefficient": 0.00680625
+        },
+        {
+          "standardColumn": 34,
+          "coefficient": 1
+        },
+        {
+          "standardColumn": 36,
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "pivotColumn": 89,
+      "terms": [
+        {
+          "standardColumn": 89,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "pivotColumn": 84,
+      "terms": [
+        {
+          "standardColumn": 84,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "pivotColumn": 87,
+      "terms": [
+        {
+          "standardColumn": 87,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "pivotColumn": 71,
+      "terms": [
+        {
+          "standardColumn": 71,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "pivotColumn": 78,
+      "terms": [
+        {
+          "standardColumn": 78,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "pivotColumn": 81,
+      "terms": [
+        {
+          "standardColumn": 81,
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "pivotColumn": 74,
+      "terms": [
+        {
+          "standardColumn": 74,
+          "coefficient": 1
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "independentRandomStates": 300,
+    "maximumAbsoluteRegressorFactorizationError": 2.7995383788947947e-12,
+    "maximumScaledRegressorFactorizationError": 1.3322815073379957e-12
+  }
+}

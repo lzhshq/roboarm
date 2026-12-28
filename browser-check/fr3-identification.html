@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="description" content="FR3 七轴机械臂动力学参数辨识的论文式交互学习页面。" />
+    <title>动力学参数辨识 · RoboArm</title>
+  </head>
+  <body>
+    <div class="research-page fr3-lab-shell">
+      <header class="research-header">
+        <a class="research-brand" href="./">RoboArm</a>
+        <a class="research-header-link" href="./#unit-06">返回参数辨识目录</a>
+      </header>
+
+      <main>
+        <header class="research-hero" id="overview">
+          <div class="container hero-container">
+            <h1 class="paper-title">动力学参数辨识<br /><span class="subtitle">从递归牛顿—欧拉到最小参数回归</span></h1>
+            <p class="hero-description">以 Franka Research 3 七轴机械臂为贯穿案例，逐步建立逆动力学回归模型，设计有限傅里叶激励轨迹，并在浏览器 MuJoCo 仿真中完成离线最小二乘辨识。</p>
+            <div class="hero-abstract"><strong>Abstract</strong><p>本章研究一个具体问题：当关节位置、速度、加速度和力矩已知时，如何把机器人动力学写成对未知参数线性的回归形式，并通过足够丰富的激励轨迹估计可辨识的参数组合。</p></div>
+          </div>
+        </header>
+
+        <section class="section" id="model">
+          <div class="container container-medium">
+            <h2>问题与动力学模型</h2>
+            <p>对 FR3，令 <span class="math-inline" data-katex="q(t)\in\mathbb{R}^{7}"></span> 表示关节位置，<span class="math-inline" data-katex="\dot q(t)"></span> 和 <span class="math-inline" data-katex="\ddot q(t)"></span> 分别表示速度与加速度，<span class="math-inline" data-katex="\tau(t)"></span> 表示关节驱动力矩。参数辨识使用一段已知的运动状态和对应力矩数据，寻找能够解释这些数据的参数向量。</p>
+            <p>本项目把刚体动力学、转子等效惯量和关节摩擦统一写入逆动力学。摩擦项采用粘性摩擦与库仑摩擦的组合，作为当前阶段的线性摩擦模型。</p>
+            <div class="eq" data-katex-display="\tau = M(q)\ddot q + h(q,\dot q) + g(q) + \tau_{a}(\ddot q) + \tau_f(\dot q)"></div>
+            <div class="tldr"><b>当前边界。</b> 浏览器实验使用本地 MuJoCo FR3 模型生成仿真数据，用于验证回归、秩和拟合流程。当前结果不作为 Franka 实机官方辨识参数。</div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="rnea">
+          <div class="container container-medium">
+            <h2>从递推到逆动力学</h2>
+            <p>本项目的动力学主推导采用递归牛顿—欧拉法。正向递推沿着基座到末端传播各刚体的角速度、角加速度和线加速度，反向递推沿着末端回到基座汇总力与力矩，最后投影到每个关节轴得到驱动力矩。</p>
+            <div class="two-col">
+              <div>
+                <h3>正向递推</h3>
+                <p>对第 <span class="math-inline" data-katex="i"></span> 个转动关节，状态由父节点状态和关节运动叠加得到。重力可以作为基座线加速度的一部分进入同一递推。</p>
+                <div class="eq compact" data-katex-display="\omega_i = {}^iR_{p(i)}\omega_{p(i)} + z_i\dot q_i"></div>
+                <div class="eq compact" data-katex-display="\dot\omega_i = {}^iR_{p(i)}\dot\omega_{p(i)} + z_i\ddot q_i + \omega_i\times(z_i\dot q_i)"></div>
+              </div>
+              <div>
+                <h3>反向递推</h3>
+                <p>利用刚体惯性力和惯性力矩，把子树的作用汇总到当前刚体。关节力矩就是合力矩在关节轴上的投影。</p>
+                <div class="eq compact" data-katex-display="f_i = m_i a_{c_i} + \sum_{k\in child(i)} {}^iR_k f_k"></div>
+                <div class="eq compact" data-katex-display="\tau_i = z_i^{\mathsf T}n_i + \tau_{f,i}"></div>
+              </div>
+            </div>
+            <p class="fine-note">实现时需要分别检查坐标变换方向、重力符号、惯量坐标系和 MuJoCo 关节轴约定。公式推导、代码递推和仿真状态是三个独立的验证对象。</p>
+          </div>
+        </section>
+
+        <section class="section" id="regression">
+          <div class="container container-medium">
+            <h2>把逆动力学写成参数线性形式</h2>
+            <p>逆动力学对姿态和速度是非线性的，但对刚体惯性参数、转子惯量以及选定的摩擦系数可以整理成线性形式。对多个采样时刻堆叠后，得到观测矩阵与未知参数向量的线性关系。</p>
+            <div class="eq" data-katex-display="\tau(t) = Y\bigl(q(t),\dot q(t),\ddot q(t)\bigr)\,\theta"></div>
+            <div class="eq" data-katex-display="\underbrace{\begin{bmatrix}\tau(t_1)\\\tau(t_2)\\\vdots\\\tau(t_N)\end{bmatrix}}_{\mathcal{T}} = \underbrace{\begin{bmatrix}Y(t_1)\\Y(t_2)\\\vdots\\Y(t_N)\end{bmatrix}}_{W}\,\theta"></div>
+            <table class="research-table">
+              <thead><tr><th>符号</th><th>含义</th><th>在辨识中的作用</th></tr></thead>
+              <tbody>
+                <tr><td><span class="math-inline" data-katex="Y"></span></td><td>观测矩阵 / 回归矩阵</td><td>由运动状态决定，决定哪些参数组合被激励</td></tr>
+                <tr><td><span class="math-inline" data-katex="\theta"></span></td><td>标准参数向量</td><td>包含质量、质心、惯量、转子与摩擦参数</td></tr>
+                <tr><td><span class="math-inline" data-katex="\beta"></span></td><td>基参数坐标</td><td>对回归列空间去冗余后的参数表示</td></tr>
+                <tr><td><span class="math-inline" data-katex="\tau"></span></td><td>关节力矩</td><td>仿真中作为被解释量和验证量</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="base-parameters">
+          <div class="container container-medium">
+            <h2>可辨识性与最小参数集</h2>
+            <p>标准参数列通常存在相关性。对当前 FR3 回归矩阵进行数值秩分解后，可以保留列空间中独立的方向，用一组基参数坐标代替原始冗余列。辨识的目标是估计这组坐标。</p>
+            <div class="eq" data-katex-display="W = U\Sigma V^{\mathsf T},\qquad r = \#\{\sigma_i > \varepsilon\sigma_1\}"></div>
+            <p>页面后面的结果卡片会显示当前 MuJoCo 模型映射得到的基参数参考值、最小二乘估计值和回归秩。<span class="math-inline" data-katex="\beta_i"></span> 是当前列空间的一组坐标，不能直接解释成某一根连杆的质量或惯量。</p>
+            <div class="finding"><div class="finding-num">01</div><div class="finding-title">基参数描述的是可辨识的列空间</div><p>先检查模型回归矩阵的秩和列空间，再解释估计值。基底的具体选取方式会影响参数坐标的数值表示。</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="trajectory">
+          <div class="container container-medium">
+            <h2>有限傅里叶激励轨迹</h2>
+            <p>激励轨迹的任务是让回归矩阵的列空间得到充分覆盖。这里使用有限傅里叶级数参数化速度，再积分得到位置并求导得到加速度。位置偏置取自 FR3 home 位形，用于把轨迹放在关节限位和可用工作空间内。</p>
+            <div class="eq" data-katex-display="\dot q_i(t)=\sum_{l=1}^{L}\left(a_{il}\cos(l\omega_f t)+b_{il}\sin(l\omega_f t)\right)"></div>
+            <div class="eq" data-katex-display="q_i(t)=q_{i0}+\sum_{l=1}^{L}\left(\frac{a_{il}}{l\omega_f}\sin(l\omega_f t)-\frac{b_{il}}{l\omega_f}\cos(l\omega_f t)\right)"></div>
+            <div class="eq" data-katex-display="\ddot q_i(t)=\omega_f\sum_{l=1}^{L}l\left(b_{il}\cos(l\omega_f t)-a_{il}\sin(l\omega_f t)\right)"></div>
+            <p class="fine-note">当前实验采用 <span class="math-inline" data-katex="L=5"></span>、<span class="math-inline" data-katex="\omega_f=0.1\pi\,\mathrm{rad/s}"></span> 和 20 s 周期。轨迹从 home 偏置出发并闭合，不要求每个关节都从 0 rad 开始。</p>
+            <figure class="viz figure-full">
+              <div class="widget-frame trajectory-frame"><div id="equation-math" class="rail-equation-math" aria-label="有限傅里叶激励轨迹定义"></div><canvas id="fourier-chart" width="1200" height="570" aria-label="FR3 七个关节的位置、速度和加速度傅里叶激励曲线"></canvas></div>
+              <figcaption>图 1. FR3 七个关节的位置、速度与加速度激励轨迹。曲线与后续 MuJoCo 仿真的参考输入使用同一组系数。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="live">
+          <div class="container container-medium">
+            <h2>在浏览器中执行激励轨迹</h2>
+            <p>激励轨迹作为位置参考输入，当前使用 MuJoCo XML 中已有的位置伺服跟踪。物理步长为 0.002 s，对应 500 Hz 状态采样。三维窗口显示 FR3 运行状态，白线表示末端实际轨迹。</p>
+            <p class="fine-note">当前控制关系为 <span id="position-servo-equation" aria-label="位置伺服力矩关系"></span>。本页不使用基于辨识参数的逆动力学前馈。</p>
+            <figure class="widget wide">
+              <div class="widget-frame live-frame">
+                <div class="live-controls">
+                  <div class="excitation-progress"><div class="excitation-progress-label"><span>仿真时间</span><strong id="excitation-time">0.00 / 20.00 s</strong></div><progress id="excitation-scrubber" max="20" value="0" aria-label="激励轨迹仿真进度"></progress></div>
+                  <div class="excitation-actions"><button id="excitation-play" class="button button-primary" type="button" aria-label="暂停仿真" disabled>暂停</button><button id="excitation-reset" class="button" type="button" disabled>复位</button><div class="speed-control"><span>速度</span><div class="speed-options" role="group" aria-label="仿真播放速度"><button class="speed-button" type="button" data-speed="0.5" aria-pressed="false" disabled>½×</button><button class="speed-button is-active" type="button" data-speed="1" aria-pressed="true" disabled>1×</button><button class="speed-button" type="button" data-speed="2" aria-pressed="false" disabled>2×</button><button class="speed-button" type="button" data-speed="4" aria-pressed="false" disabled>4×</button></div></div></div>
+                  <div class="excitation-live-torque"><span>当前最大执行器力矩</span><strong id="excitation-max-torque">0.00 N·m</strong></div>
+                </div>
+                <div class="live-viewport-row">
+                  <div class="excitation-viewport-panel"><div class="viewport-toolbar"><span><i></i>MuJoCo · WebGL</span><span>拖动旋转 · 滚轮缩放</span></div><div id="excitation-viewport" class="excitation-viewport" aria-label="FR3 执行傅里叶激励轨迹的三维仿真"></div><div class="viewport-caption"><span>位置伺服跟踪 · 白线为末端轨迹</span><span id="excitation-status" class="status status-loading" role="status">正在加载 FR3…</span></div><div id="excitation-error" class="error-panel" hidden></div></div>
+                  <div class="live-readout"><div class="rail-plot-head"><span>关节响应曲线</span><select id="excitation-joint" aria-label="选择要查看的关节"><option value="0">Joint 1</option><option value="1">Joint 2</option><option value="2">Joint 3</option><option value="3">Joint 4</option><option value="4">Joint 5</option><option value="5">Joint 6</option><option value="6">Joint 7</option></select></div><div class="excitation-chart-scroll"><canvas id="excitation-chart" width="1000" height="700" aria-label="选定关节的位置、速度、加速度和执行器力矩曲线"></canvas></div><div class="excitation-plot-caption"><span>实线为仿真值，虚线为参考值</span><span>500 Hz</span></div></div>
+                </div>
+              </div>
+              <figcaption>图 2. MuJoCo 浏览器仿真。激励执行过程中可以切换关节，观察位置、速度、加速度和执行器力矩。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="identification">
+          <div class="container container-medium">
+            <h2>离线最小二乘辨识</h2>
+            <p>激励轨迹运行完成后，把训练时间段的回归矩阵和力矩数据送入最小二乘求解器，得到基参数坐标。后段数据不参与拟合，用于计算独立验证残差。</p>
+            <div class="eq" data-katex-display="\hat\beta = \arg\min_\beta\lVert W\beta-\mathcal{T}\rVert_2^2"></div>
+            <div class="eq" data-katex-display="\mathrm{RMS}_{\mathrm{val}}=\sqrt{\frac{1}{N_v}\sum_{k=1}^{N_v}\lVert\tau_k-\hat\tau_k\rVert_2^2}"></div>
+            <figure class="widget">
+              <div class="widget-frame identification-frame">
+                <div class="identification-head"><strong>FR3 base-regressor least squares</strong><span id="identification-status" class="identification-status" role="status">等待激励数据</span></div>
+                <div class="identification-metrics"><div><span>回归秩 / 标准参数数</span><strong id="identification-rank">等待拟合</strong></div><div><span>训练残差 RMS</span><strong id="identification-training-rms">— N·m</strong></div><div><span>独立验证 RMS</span><strong id="identification-validation-rms">等待后 6 秒</strong></div></div>
+                <details class="identification-details"><summary>展开最小回归基底系数 <span id="identification-parameter-count">0 项</span></summary><p class="identification-basis-note">β 是当前 FR3 回归列空间的一组坐标。模型基准值来自本地 MuJoCo XML 的同一参数映射，不能解释为实机官方辨识结果。</p><div class="identification-table-wrap"><table class="identification-table"><thead><tr><th>基参数</th><th>线性组合</th><th>模型基准</th><th>最小二乘</th></tr></thead><tbody id="identification-parameters"><tr><td colspan="4">激励结束后显示离线拟合结果</td></tr></tbody></table></div></details>
+              </div>
+              <figcaption>图 3. 离线辨识结果。参数表展示当前回归基底坐标、MuJoCo 模型基准和最小二乘估计。</figcaption>
+            </figure>
+            <div class="finding orange"><div class="finding-num">02</div><div class="finding-title">残差是辨识结果的第一验证</div><p>参数表中的数值需要和训练残差、独立验证残差一起阅读。当前仿真直接使用同步状态，尚未加入传感器噪声、滤波和数值差分。</p></div>
+          </div>
+        </section>
+
+        <section class="section section-alt" id="limits">
+          <div class="container container-medium">
+            <h2>实验边界</h2>
+            <ul class="research-list"><li>当前页面验证 FR3 仿真中的回归结构、激励过程和最小二乘闭环。</li><li>基参数坐标依赖当前模型与回归列空间，不能逐项替代官方实机参数。</li><li>位置伺服是当前激励轨迹跟踪基线，显式关节力矩控制和阻抗控制将在后续章节加入。</li><li>下一阶段继续把理论推导、代码回归列和 MuJoCo 对照结果逐项对齐。</li></ul>
+          </div>
+        </section>
+      </main>
+
+      <nav class="dynamic-toc" aria-label="本章目录"><span class="toc-title">Chapter contents</span><ul><li><a class="active" href="#overview">概览</a></li><li><a href="#model">动力学模型</a></li><li><a href="#rnea">RNEA 递推</a></li><li><a href="#regression">线性回归</a></li><li><a href="#base-parameters">最小参数集</a></li><li><a href="#trajectory">傅里叶激励</a></li><li><a href="#live">MuJoCo 仿真</a></li><li><a href="#identification">离线辨识</a></li><li><a href="#limits">实验边界</a></li></ul></nav>
+
+      <footer class="research-footer"><span>RoboArm · FR3 参数辨识</span><a href="#overview">回到顶部 ↑</a></footer>
+    </div>
+    <script type="module" src="/src/fr3-identification-lab.js"></script>
+    <script type="module" src="/src/fr3-excitation-simulation.js"></script>
+  </body>
+</html>

@@ -55,9 +55,4 @@ for (const [index, heading] of headings.entries()) {
 }
 
 const title = article.querySelector('h1');
-if (title) document.title = `${title.textContent} · sys0 is all you need`;
-if (lessonId === 'identifiability') {
-  document.querySelector('.lesson-next').innerHTML = '<a href="./parameter-identification.html"><span>上一节</span><strong>单连杆逆动力学回归 · 01 ↗</strong></a><div><span>后续</span><strong>FR3 合成数据与激励实验</strong></div>';
-} else {
-  document.querySelector('.lesson-next div strong').innerHTML = '<a href="./identifiability.html">可辨识性与物理一致性 · 02 ↗</a>';
-}
+if (title) document.title = `${title.textContent} · RoboArm`;
