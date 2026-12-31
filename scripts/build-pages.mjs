@@ -20,8 +20,6 @@ try{
   const legacy=join(dst,'legacy');
   mkdirSync(legacy,{recursive:true});
   cpSync(old,legacy,{recursive:true});
-  // Identical meshes, videos and documentation share the parent via relative HTML URLs
-  // only when already built that way; preserve the old artifact's own paths here.
   cpSync(join(tmp,'browser-check','MODEL-LICENSE.txt'),join(legacy,'MODEL-LICENSE.txt'));
   cpSync(join(here,'browser-check','webgl-check.html'),join(dst,'webgl-check.html'));
   if(!readFileSync(join(dst,'index.html'),'utf8').includes('legacy/'))throw Error('Static entry missing legacy route');
