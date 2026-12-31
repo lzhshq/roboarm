@@ -1,0 +1,110 @@
+{
+  "model": "fr3_frankatwin_bare.xml",
+  "configuration": "RoboArm bare FR3 with FrankaTwin joint parameter priors, no hand or payload",
+  "parameter_source": "https://tsrobcvai.github.io/frankatwin/sysid.html#which-trajectories-to-fit-on",
+  "source_robot_configuration": "FR3 with Franka Hand, fitted in IsaacLab/PhysX",
+  "dry_friction_implementation": "MuJoCo friction limits switched at static saturation in the Python stepper",
+  "timestep_s": 0.001,
+  "armature_kg_m2": [
+    0.425,
+    0.281,
+    0.185,
+    0.189,
+    0.182,
+    0.159,
+    0.106
+  ],
+  "static_friction_nm": [
+    1.13,
+    1.04,
+    1.58,
+    1.74,
+    1.17,
+    1.38,
+    1.02
+  ],
+  "dynamic_friction_nm": [
+    0.59,
+    0.65,
+    1.0,
+    1.2,
+    0.75,
+    0.41,
+    0.44
+  ],
+  "viscous_friction_nm_s_per_rad": [
+    2.73,
+    3.27,
+    0.76,
+    2.23,
+    1.09,
+    0.05,
+    0.5
+  ],
+  "gravity": {
+    "pose_count": 3,
+    "gravity_torque_nm": [
+      [
+        0.0,
+        -25.999662697619904,
+        0.0,
+        19.033247958961518,
+        0.8312436327940786,
+        1.6629952373408043,
+        -2.8038093065811264e-18
+      ],
+      [
+        0.0,
+        -11.352766932265604,
+        -3.411980175285679,
+        18.484754033924098,
+        0.819461917935674,
+        1.7320938267578923,
+        -0.005111459732008841
+      ],
+      [
+        0.0,
+        -42.24753885678098,
+        -2.0854594819008936,
+        18.90841207508248,
+        0.538119785260578,
+        0.998370511460994,
+        0.026769194017775888
+      ]
+    ],
+    "max_abs_error_nm": 7.105427357601002e-15
+  },
+  "inertia": {
+    "max_armature_matrix_error_kg_m2": 1.1102230246251565e-16,
+    "max_acceleration_error_rad_s2": 1.0436096431476471e-14
+  },
+  "friction": {
+    "sliding_speeds_rad_s": [
+      -0.3,
+      -0.15,
+      0.15,
+      0.3
+    ],
+    "max_sliding_torque_error_nm": 0.0,
+    "static_steps": 60,
+    "subthreshold_peak_speed_rad_s": 5.767521634234137e-07,
+    "subthreshold_max_drift_rad": 3.287210581515154e-08,
+    "breakaway_axes": 7
+  },
+  "command_delay": {
+    "first_nonzero_output_step_zero_based": 3,
+    "lag_ms": 3.0
+  },
+  "rollout": {
+    "duration_s": 2,
+    "peak_joint_displacement_rad": [
+      0.08591463051248631,
+      0.0518328631272668,
+      0.0840282150313397,
+      0.04157793264438148,
+      0.05274929951785181,
+      0.05731025709339321,
+      0.0470902056398228
+    ]
+  }
+}

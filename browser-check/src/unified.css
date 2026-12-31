@@ -1,0 +1,103 @@
+.id-steps{display:flex;flex-wrap:wrap;gap:5px}.id-steps button{font-size:12px;padding:5px 7px}
+#id-controls label,#id-data label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+#id-controls button,#id-data button{margin:4px 3px}#id-controls p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#id-data canvas{width:100%;height:auto}#id-metric{display:block;white-space:pre-line;font-size:12px;line-height:1.7}
+#id-error{color:#b33e32}#model-description{position:fixed;left:22px;bottom:90px;font-size:11px;color:#64748b;max-width:50vw;pointer-events:none}
+#report{border:1px solid #dce4ed;border-radius:18px;max-width:90vw;max-height:85vh;padding:24px;background:#fff;color:#26364a}#report::backdrop{background:#142b4655}
+#report-content{overflow:auto;max-height:68vh}#report table{border-collapse:collapse;max-width:100%}#report td,#report th{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left;font-size:12px;overflow-wrap:anywhere;max-width:400px}
+body[data-experiment^="id-"] #gesture-tools{display:none}
+@media(max-width:960px){#model-description{bottom:auto;top:125px;max-width:80vw;font-size:10px}#report{padding:12px;max-width:94vw}.id-steps button{font-size:11px}}
+#model-description{bottom:110px}
+@media(max-width:960px){#model-description{bottom:auto}}
+/* Unified mapping onto the prototype's capsule and floating-window components. */
+header{left:2.1vw;right:2.1vw;z-index:20}.brand{letter-spacing:-.9px}.brand svg{width:34px;height:34px}.toolbar{gap:4px}.toolbar #choose{max-width:260px;overflow:hidden;text-overflow:ellipsis}.view-tools{box-shadow:var(--shadow)}
+.panel{border-radius:21px;padding:18px;width:302px;min-width:264px;max-height:calc(100dvh - 210px);overflow:auto;z-index:10}.params{right:2.1vw;top:106px}.data-panel{left:2.1vw;top:auto;bottom:127px;width:317px}.panel .head{padding:0;margin-bottom:13px;min-height:28px}.head b{font-size:16px}.head button{min-height:24px;padding:4px 9px;color:#53647c}.panel .body{padding:0;max-height:none;overflow:visible}.body p{margin:8px 0}.body button{font-size:12px;min-height:32px;padding:8px 10px;border-radius:11px;background:#edf5ff;color:#0062c9}.body button:hover{background:#dfefff}.body label{font-size:12px}.body input:not([type=checkbox]):not([type=range]),.body select{border:1px solid #dce5f1;border-radius:9px;padding:6px;max-width:140px}.body input[type=range]{accent-color:#0878e7;min-width:0;width:100%}.body input[type=checkbox]{width:auto}.control{padding:9px 0}.control small{line-height:1.65}
+#controls>label{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:11px 0}#controls>label input{width:140px}
+.id-steps{display:block;margin:12px 0}.id-steps button{display:flex;align-items:center;text-align:left;width:100%;background:transparent;color:#54657f;font-size:13px;padding:8px 0;min-height:36px}.id-steps button[aria-current=true]{color:#0066d7;font-weight:650}.id-steps .step-number{width:19px;line-height:19px;text-align:center;border-radius:50%;background:#f0f3f7;color:#596d87;font-size:11px;margin-right:8px}.id-steps [aria-current=true] .step-number{background:#006de4;color:white}.id-steps small{margin-left:auto;font-size:11px}
+#id-controls>p:first-child{font-size:11px;color:#7a899d}#id-progress{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;font-size:12px;line-height:1.9}#service-state{font-size:11px!important}#id-health{font-size:11px;padding:4px 8px;min-height:26px}#id-error:empty{display:none}#id-fit-next,#id-compute,#id-validate{background:#096fdf;color:white;width:100%;margin:8px 0}#id-friction-next,#id-two-next,#id-validation-next{width:100%}
+#id-data canvas{display:block;margin-top:9px}#id-metric{color:#54657f;line-height:1.65}#id-readout{font-size:23px;font-weight:650;color:#096fdf;letter-spacing:-.5px}.id-unit{color:#54657f;font-size:12px}.id-seg{margin-bottom:12px}.id-seg button{margin:0!important;padding:7px 4px!important;background:transparent!important;font-size:11px!important}.id-seg button[aria-pressed=true]{background:white!important;color:#0766d8!important}.id-legend{display:flex;gap:12px;font-size:11px;color:#54657f}.id-legend span:before{content:'';display:inline-block;width:16px;border-top:2px solid #277bd1;margin-right:5px;vertical-align:middle}.id-legend span+span:before{border-color:#a762bf}
+.transport{gap:12px;padding:11px 18px;z-index:30;width:max-content}.transport #run{background:#076fe5;color:white;border-radius:22px;min-width:80px}.transport time{border:0;padding:0;min-width:69px;font-weight:600;font-size:15px}.transport .ruler{width:min(24vw,340px)}.ruler input{width:100%;accent-color:#096fdf;height:20px;margin:0}.ruler small{display:flex;justify-content:space-between;font-size:11px}.ruler small span{position:static;transform:none}.transport #status{font-size:11px;max-width:65px;overflow:hidden}.transport button{font-size:12px;padding:8px;min-height:36px}
+#hint{left:2.1vw;bottom:7px;max-width:55vw;font-size:11px}#model-description{left:2.1vw;bottom:35px;font-size:11px;max-width:27vw}#gesture-tools{left:2.1vw;top:80px;max-width:65vw}#gesture-tools button{background:#ffffffde;border:1px solid #e7edf5;padding:6px 10px;min-height:30px}#joint-label{top:117px;left:2.1vw}#report{width:min(900px,94vw)}#report-content table{font-size:12px}#report td{white-space:normal}.report-summary{display:flex;gap:10px}.report-summary>div{background:#f1f7ff;border-radius:13px;padding:15px;flex:1}
+@media(max-width:1150px){.panel{width:270px;padding:14px}.params{top:93px}.data-panel{width:285px}.transport{bottom:32px}.tag{display:none}#model-description{display:none}#hint{left:50%;transform:translateX(-50%);max-width:95vw;bottom:5px}}
+@media(max-width:960px){header{left:12px;right:12px;top:12px}.toolbar{position:static;transform:none}.brand{display:none}body[data-experiment] .panel{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:103px;top:auto!important;width:min(95vw,470px)!important;height:auto;max-height:37dvh;min-height:0;padding:13px 16px;resize:none}.panel .body,.data-panel .body{max-height:none;overflow:visible}.panel .head{margin-bottom:8px}body[data-experiment] .view-tools{position:static;top:auto;right:auto}.view-tools #reset-view{display:none}.view-tools button{padding:8px;font-size:12px}#gesture-tools{left:12px;right:12px;top:69px;max-width:none;font-size:11px;gap:3px}#gesture-tools button{font-size:11px;padding:5px 7px}#force-label{font-size:10px}#joint-label{top:106px}#id-data canvas,#plot{max-height:185px;width:100%;object-fit:contain}.transport{width:max-content;max-width:98vw;gap:5px;padding:8px 10px}.transport .ruler{width:20vw}.transport #status{display:none}.transport time{min-width:58px;font-size:12px}.transport #run{min-width:66px}.transport button{font-size:11px;padding:6px}.id-steps{display:grid;grid-template-columns:1fr 1fr;margin:6px 0;gap:0 6px}.id-steps button{font-size:11px;min-height:28px;padding:5px 0}.id-steps small{display:none}.id-steps .step-number{margin-right:5px}#id-progress{margin:5px 0;padding:5px 0}#id-data label{margin:5px 0}.id-seg{margin-bottom:5px}#id-readout{font-size:20px}#id-controls p{line-height:1.5}#hint{max-width:96vw;text-align:center;font-size:10px}.focus .panel{display:none!important}}
+@media(max-width:635px){.toolbar{padding:5px;gap:0}.toolbar button{font-size:12px;padding:9px 10px}.toolbar #choose{max-width:45vw}.view-tools{padding:3px}.transport .ruler{width:17vw}.transport #step{font-size:0}.transport #step:before{content:'▷';font-size:17px}.transport #reset{font-size:0}.transport #reset:before{content:'↺';font-size:19px}}
+.lens{position:fixed;left:2.1vw;top:108px;z-index:6;border:var(--edge);border-radius:25px;background:#fffffffa;box-shadow:var(--shadow);padding:4px}.lens button{padding:8px 12px;font-size:18px;min-height:30px}body:not([data-experiment^=id-]) .lens{top:150px}
+.data-panel .head select{margin-left:auto;margin-right:12px;max-width:70px;font-size:12px;padding:5px 9px}.data-panel .head b{white-space:nowrap}.id-unit{float:right;margin-top:8px}#id-progress{border:0;padding:0;margin:10px 0}#id-progress .key{padding:9px 0}#id-controls details{margin-top:7px;font-size:11px}#id-controls summary{cursor:pointer;color:#53647c}body[data-experiment=id-fourier] #id-metric:empty{display:none}#id-data canvas{margin-top:4px}.id-legend span+span:before{border-top:2px dashed #c96512}.id-seg{margin-bottom:12px}
+.transport #reset{order:-3}.transport #run{order:-2;min-width:38px;width:38px;height:38px;padding:0;min-height:38px;border-radius:50%;font-size:16px}.transport #time{order:-1}.transport #status{display:none}.transport .ruler{width:min(29vw,410px)}.ruler progress{display:block;width:100%;height:6px;border:none;appearance:none;background:#e8edf5;margin:4px 0 7px;accent-color:#0878e7}.ruler progress::-webkit-progress-bar{background:#e8edf5;border-radius:6px}.ruler progress::-webkit-progress-value{background:#0878e7;border-radius:6px}.transport #platform-rate{font-size:12px;padding:6px}#hint{bottom:26px}#model-description{bottom:46px;font-weight:600;max-width:30vw}body[data-experiment^=id-] #model-description{font-size:0}body[data-experiment^=id-] #model-description:before{content:'MuJoCo WASM · 实时仿真';font-size:13px}
+@media(max-width:960px){.lens{left:12px;top:74px}.lens button{padding:5px 9px}.transport .ruler{width:24vw}.transport{gap:8px}.id-seg{margin-bottom:5px}#model-description{display:none}#hint{bottom:5px}body:not([data-experiment^=id-]) .lens{top:145px}}
+.tool-divider{width:1px;height:19px;background:#dfe5eb;margin:0 3px}
+#experiment-name{overflow:hidden;text-overflow:ellipsis}
+.toolbar #choose{max-width:290px}
+.toolbar button[aria-expanded=true]:not(#choose){background:#edf5ff;color:#096fdf}
+#focus{padding:10px}
+.lens{display:flex;align-items:center;gap:2px}
+.lens button{font-size:12px;padding:6px 9px;font-weight:600}
+.lens #reset-view{font-size:18px}
+#record-status{margin-left:auto;margin-right:12px}
+#id-progress .key{padding:7px 0}
+.transport #step,.transport #reset{min-width:32px;display:grid;place-items:center}
+.transport #step:before,.transport #reset:before{content:none}
+.transport .ruler small span{color:#54657f}
+.transport .ruler small #midpoint-label{color:#865316}
+.id-seg button[aria-pressed=false]{color:#53647c}
+.id-seg button[aria-pressed=true]{color:#0766d8}
+#id-plot svg{display:block;width:100%;height:auto}
+#id-plot{touch-action:pan-y;cursor:crosshair}
+.id-legend .reference:before{border-top:2px dashed #c96512}
+@media(max-width:960px){.toolbar #choose{max-width:47vw}.tool-divider{margin:0 1px}.toolbar button{gap:4px}}
+@media(max-width:480px){.toolbar #choose >svg:first-child,.toolbar #param svg,.toolbar #data svg{display:none}.transport .ruler{width:min(27vw,115px)}.transport #time{min-width:47px}.transport #step,.transport #reset{min-width:26px;padding:4px}.transport #platform-rate{padding:5px}.transport{gap:6px}.toolbar #choose{max-width:48vw}}
+
+/* Parameter-identification workflow cards reuse the reference panel hierarchy. */
+#id-controls .selectors,.pairBtns,.compareValues{display:flex;gap:7px}
+#id-controls .selectors{margin:10px 0}
+#id-controls .selectors select,.pairBtns button{flex:1;min-width:0}
+#id-controls .summary,.compareValues>div{flex:1;background:#f1f7ff;border-radius:13px;padding:9px 11px;margin:7px 0;color:#435979;font-size:12px}
+#id-controls .summary strong,.compareValues strong{display:block;font-size:18px;color:#096fdf}
+.compareValues>div+div strong{color:#97500d}
+#id-controls .job:not(:empty),#id-controls .warn{background:#e9f3ff;color:#0054b7;border-radius:10px;padding:8px 10px}
+#id-controls .job.warn:not(:empty),#id-controls p.warn{background:#fff3df;color:#844510}
+#id-controls .seg button{margin:0;background:transparent;color:#53647c}
+#id-controls .seg button[aria-pressed=true]{background:white;color:#0766d8}
+#id-controls .solid{color:white;background:#096fdf;width:100%}
+#id-sweep-markers{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:8px 0}
+#id-sweep-markers span{height:5px;border-radius:6px;background:#e7edf5}
+#id-sweep-markers span.done{background:#0876e8}
+body[data-experiment=id-validation] #id-cursor-label{display:grid;gap:3px}
+#id-cursor-label input{flex:1}
+#id-plot .key{padding:5px 0}
+body[data-experiment=id-measured] .transport{display:none}
+#id-controls details:not(.unused){margin-top:7px}
+#id-friction-next{min-height:38px}
+#flow .head #record-status{font-size:11px;line-height:17px;padding:4px 8px}
+@media(min-width:961px) {
+  body[data-experiment=id-fit] #flow,body[data-experiment=id-validation] #flow{width:clamp(295px,24vw,342px)}
+  body[data-experiment=id-fit] #curves,body[data-experiment=id-validation] #curves{width:clamp(302px,25vw,360px)}
+}
+#foot-status{display:none}
+@media(max-width:960px){
+  #foot-status{display:block;position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#54657f;pointer-events:none}
+  #hint:not(.error){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #hint.error{background:#fff3f0;bottom:4px;z-index:31;border-radius:6px;padding:2px 6px;width:max-content}
+  body:has(#hint.error) #foot-status{display:none}
+  body[data-experiment=id-fourier] #flow .head{margin-bottom:4px}
+  body[data-experiment=id-fourier] #flow .row{min-height:24px}
+  body[data-experiment=id-fourier] #flow p{margin:5px 0;line-height:1.45}
+  body[data-experiment=id-fourier] #flow hr{margin:5px 0}
+  body[data-experiment=id-fourier] #id-progress{margin:4px 0}
+  body[data-experiment=id-fourier] #id-progress .key{padding:5px 0;line-height:1.5}
+  body[data-experiment=id-fourier] #id-friction-next{margin:5px 0 2px}
+  body[data-experiment=id-fourier] #id-controls details{margin-top:4px}
+  body[data-experiment=id-friction] #flow .head{margin-bottom:4px}
+  body[data-experiment=id-friction] #id-controls .selectors{margin:5px 0}
+  body[data-experiment=id-friction] #id-progress{margin:3px 0}
+  body[data-experiment=id-friction] #id-progress .key{padding:4px 0}
+  body[data-experiment=id-friction] .sweep-actions button{margin:3px 0}
+  body[data-experiment=id-friction] #id-two-next{margin:3px 0 0}
+}
+#control-current{font-size:23px;font-weight:650;color:#096fdf}
+#compliance-data>label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+#control-legend .b-legend:before{border-top:2px dashed #8652bb}
+#control-legend{margin:5px 0}
+#picker #topics button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #18395a17;color:#096fdf}
+#picker #experiments button[aria-current=true]{border-color:#5da9ff;background:#f4f9ff;color:#0060cc}
+#experiments > *{white-space:normal}

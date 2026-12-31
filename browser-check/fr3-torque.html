@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>柔顺控制 · RoboArm</title>
+  </head>
+  <body>
+    <div id="viewport" aria-label="FR3 三维仿真"></div>
+    <header>
+      <a class="brand" href="./">RoboArm</a>
+      <nav class="toolbar">
+        <button id="choose" aria-expanded="false">选择实验</button
+        ><button id="param">参数</button><button id="data">数据</button>
+      </nav>
+      <div class="view-tools">
+        <button id="reset-view">重置视角</button
+        ><button id="focus" aria-pressed="false">专注</button>
+      </div>
+    </header>
+    <section id="picker" class="popup" hidden aria-label="实验选择器">
+      <div class="head">
+        <b>选择实验</b
+        ><button id="close-picker" aria-label="关闭实验选择器">×</button>
+      </div>
+      <div id="topics"></div>
+      <div id="experiments"></div>
+      <p>开放关节操控、重力补偿、关节阻抗。其余规划中。</p>
+      <a href="./fr3-identification.html">独立参数辨识章节 ↗</a>
+    </section>
+    <div id="gesture-tools">
+      <button id="observe">观察</button
+      ><button id="force" aria-pressed="true">施力</button
+      ><select id="projection" aria-label="拖动力方向">
+        <option value="plane">视平面</option>
+        <option value="0">世界 X</option>
+        <option value="1">世界 Y</option>
+        <option value="2">世界 Z</option></select
+      ><button id="release">撤力 / 停止</button
+      ><span id="force-label" role="status">外力 0 N</span>
+    </div>
+    <section class="panel params" aria-label="控制参数">
+      <div class="head" tabindex="0">
+        <b id="panel-title">重力补偿</b
+        ><button id="close-param" aria-label="关闭参数">×</button>
+      </div>
+      <div class="body" id="controls"></div>
+    </section>
+    <section class="panel data-panel" hidden aria-label="实验数据">
+      <div class="head" tabindex="0">
+        <b>实时曲线</b><button id="close-data" aria-label="关闭数据">×</button>
+      </div>
+      <div class="body">
+        <label
+          >下轨
+          <select id="signal">
+            <option value="v">角速度 °/s</option>
+            <option value="external">外力矩 N·m</option>
+            <option value="gravity">重力矩 N·m</option>
+            <option value="motor">电机力矩 N·m</option>
+            <option value="F">世界力 N</option>
+          </select></label
+        ><canvas
+          id="plot"
+          width="620"
+          height="340"
+          tabindex="0"
+          aria-label="曲线游标，左右方向键移动"
+        ></canvas
+        ><output id="cursor"></output
+        ><output id="metric" role="status">暂无记录</output
+        ><button id="export">导出当前 CSV + JSON</button
+        ><button id="export-previous">导出上一段</button
+        ><button id="export-pair">导出 A/B</button
+        ><button id="exit-compare">退出对照，恢复配置</button>
+      </div>
+    </section>
+    <div id="hint" role="status">正在加载 1 ms 力矩模型…</div>
+    <footer class="transport">
+      <button id="run" class="primary" disabled>▶ 运行</button
+      ><span id="status">加载中</span><time id="time">0.000 s</time
+      ><button id="step" disabled>▷ 单步</button
+      ><button id="reset" disabled>↺ 复位</button>
+    </footer>
+    <script type="module" src="/src/torque-main.js"></script>
+  </body>
+</html>

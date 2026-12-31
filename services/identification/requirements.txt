@@ -1,0 +1,8 @@
+# Versions used for the local measured acceptance run (Python 3.10).
+numpy==2.2.6
+mujoco==3.17.0
+pin==4.1.0
+cvxpy==1.7.5
+clarabel==0.11.1
+scipy==1.15.3
+matplotlib==3.10.9

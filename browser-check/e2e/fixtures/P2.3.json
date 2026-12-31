@@ -1,0 +1,270 @@
+{
+  "model_sha256": "1319ade8c562906f14b33d79caeb4d4852953a1b14304ed0bd7b45addb7e804d",
+  "dt_s": 0.001,
+  "signCases": [
+    {
+      "sign": -1,
+      "e": [
+        1.542701267069938e-33,
+        0,
+        -0.08726646259971646
+      ],
+      "Mc": [
+        3.085402534139876e-32,
+        0,
+        -1.7453292519943293
+      ]
+    },
+    {
+      "sign": 0,
+      "e": [
+        0,
+        0,
+        0
+      ],
+      "Mc": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "sign": 1,
+      "e": [
+        -1.5427012670699487e-33,
+        0,
+        0.08726646259971653
+      ],
+      "Mc": [
+        -3.085402534139897e-32,
+        0,
+        1.7453292519943306
+      ]
+    }
+  ],
+  "pure_moment_jacobian": [
+    {
+      "j": 0,
+      "axis": 0,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 0,
+      "axis": 0,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 0,
+      "axis": 1,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 0,
+      "axis": 1,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 0,
+      "axis": 2,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 0,
+      "axis": 2,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 0,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 0,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 1,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 1,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 2,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 1,
+      "axis": 2,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 0,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 0,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 1,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 1,
+      "sign": 1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 2,
+      "sign": -1,
+      "max_error": 0
+    },
+    {
+      "j": 3,
+      "axis": 2,
+      "sign": 1,
+      "max_error": 0
+    }
+  ],
+  "summaries": {
+    "rotation-step": {
+      "peak_turn_deg": 2.5038552217411185,
+      "target_deg": 5.000000000000003,
+      "final_axis_deg": 2.503855221741078,
+      "final_error_deg": 2.49614477825896,
+      "peak_drift_mm": 0.11978882846427566,
+      "final_drift_mm": 0.11978882846427566,
+      "band_deg": 0.5,
+      "always_in_band": null,
+      "recovery_s": null,
+      "saturated_steps": 0,
+      "first_command": {
+        "Mc": [
+          -9.256207602419669e-32,
+          0,
+          1.7453292519943306
+        ],
+        "external_joint_Nm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "requested_joint_Nm": [
+          1.7453292519943306,
+          -25.999662697619904,
+          1.7453292519943306,
+          19.033247958961518,
+          0.8312546751342841,
+          1.6629952373408068,
+          -1.745329251994329
+        ]
+      }
+    },
+    "pure-couple": {
+      "peak_turn_deg": 3.252915156413361,
+      "target_deg": 0,
+      "final_axis_deg": 2.922009738158709,
+      "final_error_deg": 2.922009738159056,
+      "peak_drift_mm": 0.18196590838423363,
+      "final_drift_mm": 0.1619527009259557,
+      "band_deg": 0.5,
+      "always_in_band": false,
+      "recovery_s": null,
+      "saturated_steps": 0,
+      "first_command": {
+        "Mc": [
+          0,
+          0,
+          0
+        ],
+        "external_joint_Nm": [
+          2,
+          4.440892098500626e-16,
+          2,
+          8.881784197001252e-16,
+          0.00001265358979418707,
+          8.881784197001252e-16,
+          -1.9999999999999982
+        ],
+        "requested_joint_Nm": [
+          0,
+          -25.999662697619904,
+          0,
+          19.033247958961518,
+          0.8312436327940789,
+          1.6629952373408061,
+          -5.607618613162253e-18
+        ]
+      }
+    }
+  },
+  "replays": {
+    "rotation-step": {
+      "ticks": 3000,
+      "max": {
+        "p": 0,
+        "q": 0,
+        "requested": 0
+      }
+    },
+    "pure-couple": {
+      "ticks": 3500,
+      "max": {
+        "p": 0,
+        "q": 0,
+        "requested": 0
+      }
+    },
+    "drag": {
+      "ticks": 394,
+      "max": {
+        "p": 5.551115123125783e-16,
+        "q": 7.695698109058253e-15,
+        "requested": 3.1213920337336276e-12
+      }
+    }
+  },
+  "protection": {
+    "cleared_on_stop": true,
+    "target_angle_limit_deg": 20,
+    "angular_fault_threshold_deg": 30,
+    "rejected_nonfinite_moment": true,
+    "gainEdge": {
+      "ticks": 2000,
+      "peak_deg": 14.999999999999998,
+      "saturated_steps": 0
+    },
+    "requested_J7_Nm": 1000,
+    "clamped_J7_Nm": 12
+  }
+}

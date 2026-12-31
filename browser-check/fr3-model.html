@@ -2,31 +2,93 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="在浏览器中操控 Franka Research 3 七轴机械臂。" />
-    <title>FR3 与仿真模型 · RoboArm</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>统一仿真台 · RoboArm</title>
   </head>
   <body>
-    <div class="site-shell guide-shell">
-      <header class="site-header">
-        <a class="brand" href="./" aria-label="返回 RoboArm 首页">
-          <span class="brand-mark" aria-hidden="true">R</span>
-          <span class="brand-name">RoboArm</span>
-        </a>
-        <a class="header-cta" href="./#roadmap">返回课程目录 <span aria-hidden="true">↗</span></a>
-      </header>
-      <main id="unit-01" class="chapter-board chapter-first section-wrap">
-        <div class="chapter-board-head">
-          <span class="chapter-board-number">01</span>
-          <div><h1>FR3 与仿真模型</h1><p>拖动关节滑块，观察七轴机械臂如何改变姿态。</p></div>
-        </div>
-          <div class="simulation-layout" aria-label="FR3 仿真与关节控制">
-            <div class="viewport-panel"><div class="viewport-toolbar"><span><i></i>三维视图</span><span>拖动旋转 <b>·</b> 滚轮缩放</span></div><div id="viewport" class="viewport" aria-label="FR3 完整三维模型视图"></div><div class="viewport-caption"><span>FR3 七轴动力学模型</span><span id="runtime-status" class="status status-loading" role="status">正在加载 MuJoCo…</span></div><div id="error-panel" class="error-panel" hidden></div></div>
-            <aside class="control-panel"><div class="panel-heading"><div><p class="eyebrow">关节位置控制</p><h3>目标关节角</h3></div><span class="unit">deg</span></div><div id="joint-controls" class="joint-controls" aria-live="polite"><p class="muted">等待模型加载…</p></div><div class="button-row"><button id="play-button" class="button button-primary" type="button" disabled>暂停仿真</button><button id="step-button" class="button" type="button" disabled>单步</button><button id="reset-button" class="button" type="button" disabled>复位</button></div><div class="readout-grid"><div class="readout"><span class="readout-label">仿真时间</span><strong id="simulation-time">—</strong></div><div class="readout"><span class="readout-label">关节 / 执行器</span><strong id="model-counts">—</strong></div></div><p class="panel-note">当前已验证模型加载、关节目标控制、暂停、单步和复位。算法实验会在对应单元逐步加入。</p></aside>
-          </div>
-      </main>
-      <footer class="site-footer"><a href="./">RoboArm</a><span>FR3 关节操控</span></footer>
+    <div id="viewport" aria-label="FR3 三维仿真"></div>
+    <header>
+      <a class="brand logo" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0574e8"/><path d="M8 28h11M13 25l-3-11 12-6 5 8-4 4" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round"/><g stroke="white" stroke-width="2.4" fill="#0574e8"><circle cx="10" cy="14" r="3.2"/><circle cx="22" cy="8" r="3.1"/></g></svg>RoboArm</a>
+      <nav class="toolbar tools"><span class="tag">FR3 · 七轴</span>
+        <button id="choose" aria-expanded="false"><span id="experiment-name">选择实验</span></button
+        ><span class="tool-divider" aria-hidden="true"></span><button id="param" aria-controls="flow">流程</button><button id="data" aria-controls="curves">曲线</button>
+      </nav>
+      <div class="view-tools wrap"><span class="tag">实时仿真</span>
+        <button id="focus" aria-label="专注模式" title="专注模式" aria-pressed="false">专注</button>
+      </div>
+    </header>
+    <section id="picker" class="popup" hidden aria-label="实验选择器">
+      <div class="head">
+        <b>选择实验</b
+        ><button id="close-picker" aria-label="关闭实验选择器">×</button>
+      </div>
+      <div id="topics"></div>
+      <div id="experiments"></div>
+      <p>同一标签切换时暂停并保留各实验进度。其余项规划中。</p>
+      <a id="legacy-guide" href="./legacy-guide.html">旧版课程站</a> · <a href="./fr3-identification.html">历史 2 ms 辨识教学页</a> · <a href="./fr3-joint-legacy.html">旧版关节操控</a>
+    </section>
+    <div class="lens"><button id="reset-view" aria-label="重置视角" title="重置视角">⌖</button><button id="trail" aria-pressed="true" hidden>末端轨迹</button></div>
+    <div id="gesture-tools">
+      <button id="observe">观察</button
+      ><button id="force" aria-pressed="true">施力</button
+      ><button id="couple-tool" aria-pressed="false" hidden>纯力偶</button
+      ><select id="projection" aria-label="拖动力方向">
+        <option value="plane">视平面</option>
+        <option value="0">世界 X</option>
+        <option value="1">世界 Y</option>
+        <option value="2">世界 Z</option></select
+      ><button id="release">撤力 / 停止</button
+      ><span id="force-label" role="status">外力 0 N</span>
     </div>
-    <script type="module" src="/src/main.js"></script>
+    <section id="flow" class="panel params floating" aria-label="控制参数">
+      <div class="head" tabindex="0">
+        <b id="panel-title">正在加载</b><span id="record-status" class="stageName" hidden></span><button id="close-param" aria-label="关闭参数">×</button>
+      </div>
+      <div class="body" id="controls"></div><div class="body" id="id-controls" hidden></div>
+    </section>
+    <section id="curves" class="panel data-panel floating" aria-label="实验数据">
+      <div class="head" tabindex="0">
+        <b id="curve-title">关节信号</b><button id="close-data" aria-label="关闭数据">×</button>
+      </div>
+      <div class="body" id="compliance-data">
+        <div class="row"><output id="control-current">—</output><span class="id-unit">°</span></div>
+        <label
+          >下轨
+          <select id="signal">
+            <option value="v">角速度 °/s</option>
+            <option value="external">外力矩 N·m</option>
+            <option value="gravity">重力矩 N·m</option>
+            <option value="motor">电机力矩 N·m</option>
+            <option value="F">世界力 N</option>
+          </select></label
+        ><canvas
+          id="plot"
+          width="620"
+          height="340"
+          tabindex="0"
+          aria-label="曲线游标，左右方向键移动"
+        ></canvas
+        ><div id="control-legend" class="id-legend" aria-label="曲线图例"></div><output id="cursor"></output>
+        <output id="metric" role="status">暂无记录</output
+        ><button id="export">导出当前 CSV + JSON</button
+        ><button id="export-previous">导出上一段</button
+        ><button id="export-pair">导出 A/B</button
+        ><button id="exit-compare">退出对照，恢复配置</button>
+      </div>
+      <div class="body" id="p2-data" hidden></div>
+      <div class="body" id="p3-data" hidden></div>
+      <div class="body" id="id-data" hidden></div>
+    </section>
+    <dialog id="report"><h2 id="report-title"></h2><button id="close-report">关闭报告</button><div id="report-content"></div></dialog>
+    <div id="model-description"></div>
+    <div id="foot-status" aria-hidden="true"></div>
+    <div id="hint" role="status">正在加载 1 ms 力矩模型…</div>
+    <footer class="transport foot">
+      <button id="run" class="primary" aria-label="正在加载仿真" disabled>▶</button
+      ><div class="ruler"><progress id="platform-progress" aria-label="实验进度" max="20000" value="0"></progress><small><span>0 s</span><span id="midpoint-label" hidden>10 s</span><span id="duration-label">20 s</span></small></div><span id="status">加载中</span><time id="time">0.000 s</time
+      ><select id="platform-rate" aria-label="目标倍率"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><button id="step" aria-label="单步" title="单步" disabled>▷ 单步</button
+      ><button id="reset" aria-label="复位仿真" title="复位仿真" disabled>↺ 复位</button>
+    </footer>
+    <script type="module" src="/src/unified-main.js"></script>
   </body>
 </html>

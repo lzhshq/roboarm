@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="RoboArm FR3 七轴实时仿真台" />
+    <title>FR3 仿真台 · RoboArm</title>
+  </head>
+  <body>
+    <div id="viewport" aria-label="FR3 实时三维场景"></div>
+    <header>
+      <a class="brand" href="./" aria-label="返回 RoboArm 导览"
+        ><span class="mark">R</span> RoboArm</a
+      >
+      <nav class="toolbar" aria-label="实验工具">
+        <span class="tag">FR3 · 7 轴</span
+        ><button
+          id="choose"
+          class="primary"
+          aria-expanded="false"
+          aria-controls="picker"
+          title="运动学 · 关节操控"
+        >
+          ▦ 运动学 · 关节操控⌄</button
+        ><button id="param" aria-expanded="false" aria-controls="parameters">
+          ☷ 参数</button
+        ><button id="signals" aria-expanded="false" aria-controls="data-panel">
+          ⌁ 数据
+        </button>
+      </nav>
+      <div class="view-tools">
+        <button id="view" aria-expanded="false" aria-controls="view-menu">
+          视图</button
+        ><button id="focus" aria-pressed="false">专注</button>
+      </div>
+    </header>
+    <section id="picker" class="popup" hidden aria-label="实验选择器">
+      <div class="row">
+        <b>选择实验</b
+        ><button id="close-picker" aria-label="关闭实验选择器">×</button>
+      </div>
+      <div id="topics"></div>
+      <div id="experiments"></div>
+      <p class="muted">
+        已开放关节操控、重力补偿、关节阻抗。其余实验规划中。
+      </p>
+      <a href="./fr3-identification.html">打开独立 FR3 辨识章节 ↗</a>
+    </section>
+    <section id="view-menu" class="popup" hidden aria-label="视图选项">
+      <button id="camera-reset">重置视角</button
+      ><label><input type="checkbox" id="grid" checked /> 网格 · 0.1 m</label
+      ><label><input type="checkbox" id="base-axis" /> 基座轴</label
+      ><label><input type="checkbox" id="flange-axis" /> 法兰轴</label
+      ><button id="layout-reset">恢复布局</button>
+    </section>
+    <section id="parameters" class="panel" hidden aria-label="关节目标参数">
+      <div
+        class="panel-head"
+        tabindex="0"
+        aria-label="关节目标窗口；方向键移动，Home 停靠"
+      >
+        <b>关节目标</b>
+        <div>
+          <button class="dock" aria-label="停靠参数窗">⇤</button
+          ><button
+            class="collapse"
+            aria-label="收起参数窗"
+            aria-expanded="true"
+          >
+            −</button
+          ><button class="close" aria-label="关闭参数窗">×</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="labels">
+          <span>轴</span><span>目标滑块</span><span>目标 °</span
+          ><span>实际 °</span>
+        </div>
+        <div id="joint-controls"></div>
+        <p id="target-feedback" role="status">
+          目标与实际由位置伺服连接；暂停时修改目标不推进状态。
+        </p>
+      </div>
+    </section>
+    <section id="data-panel" class="panel" hidden aria-label="实时数据">
+      <div
+        class="panel-head"
+        tabindex="0"
+        aria-label="数据窗口；方向键移动，Home 停靠"
+      >
+        <b id="plot-title">J2 · 角度响应</b>
+        <div>
+          <button class="dock" aria-label="停靠数据窗">⇥</button
+          ><button
+            class="collapse"
+            aria-label="收起数据窗"
+            aria-expanded="true"
+          >
+            −</button
+          ><button class="close" aria-label="关闭数据窗">×</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <label
+            >通道
+            <select id="channel">
+              <option value="follow">跟随选轴</option>
+            </select></label
+          ><button id="pin" aria-pressed="false">固定 J2</button>
+        </div>
+        <svg
+          id="plot"
+          viewBox="0 0 300 200"
+          tabindex="0"
+          role="img"
+          aria-label="关节角度曲线，左右方向键逐样本读数"
+        ></svg>
+        <div class="legend"><span>━ 实际角度</span><span>┄ 目标角度</span></div>
+        <output id="cursor-value" aria-live="off">暂无步进记录</output
+        ><label class="flange-toggle"
+          ><input type="checkbox" id="show-flange" checked /> 法兰数值 ·
+          attachment_site</label
+        ><output id="flange-value" aria-live="off"></output>
+        <p class="muted">
+          基座系 · mm；曲线横轴为步后仿真时间 s，纵轴 °。目标在步前锁定。
+        </p>
+        <p id="record-info"></p>
+        <div class="row">
+          <button id="export">导出 CSV + 配置</button
+          ><button id="export-previous" disabled>导出上一段</button>
+        </div>
+      </div>
+    </section>
+    <div id="hint" aria-live="off">正在初始化 WebGL 与 MuJoCo…</div>
+    <div id="error-panel" role="alert" hidden>
+      <strong id="error-text"></strong><button id="retry">重新加载</button
+      ><button id="recover">复位恢复</button>
+    </div>
+    <footer class="transport" aria-label="运行控制">
+      <button id="play-button" class="primary" disabled>▶ 运行</button
+      ><span id="runtime-status" role="status">加载中</span
+      ><time id="simulation-time">0.000 s</time
+      ><button id="step-button" disabled>▷ 单步</button
+      ><button id="reset-button" disabled>↺ 复位</button>
+    </footer>
+    <script type="module" src="/src/p0-main.js"></script>
+  </body>
+</html>

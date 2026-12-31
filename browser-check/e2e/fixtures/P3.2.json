@@ -1,0 +1,181 @@
+{
+  "model_sha256": "1319ade8c562906f14b33d79caeb4d4852953a1b14304ed0bd7b45addb7e804d",
+  "results": {
+    "mass": {
+      "status": "complete",
+      "sharedInput": true,
+      "A": {
+        "after100": {
+          "time_s": 0.6000000000000004,
+          "reference_mm": 10.091885520498487,
+          "actual_mm": 1.3327361991116726,
+          "error_mm": 8.759149321386813
+        },
+        "release": {
+          "time_s": 1.4999999999999456,
+          "reference_mm": 24.997499381351997,
+          "actual_mm": 27.373307784156808,
+          "error_mm": -2.3758084028048105
+        },
+        "referencePeak": {
+          "mm": 24.997499381351997,
+          "time_s": 1.4999999999999456
+        },
+        "actualPeak": {
+          "mm": 27.373307784156808,
+          "time_s": 1.4999999999999456
+        },
+        "tail": {
+          "reference_mm": 4.089801495031783e-7,
+          "actual_mm": 3.8088956250667434,
+          "error_mm": -3.8088952160865936
+        },
+        "tail_span_mm": 0.0000038715158856561516,
+        "metrics": {
+          "reference_peak_mm": 24.997499381351997,
+          "actual_peak_mm": 27.373307784156808,
+          "reference_speed_peak_mm_s": 125.30309589091243,
+          "loaded_reference_mm": 24.992199996841844,
+          "loaded_actual_mm": 27.373306635767634,
+          "tail_reference_mm": 4.089801495031783e-7,
+          "tail_actual_mm": 3.8088956250667434,
+          "peak_error_mm": 13.87284298322326,
+          "tail_error_mm": -3.8088952160865936,
+          "peak_3d_error_mm": 14.630241942226,
+          "peak_lateral_mm": 10.807781220659606,
+          "saturated_steps": 0
+        }
+      },
+      "B": {
+        "after100": {
+          "time_s": 0.6000000000000004,
+          "reference_mm": 7.5418128862573965,
+          "actual_mm": 1.05473887515517,
+          "error_mm": 6.4870740111022265
+        },
+        "release": {
+          "time_s": 1.4999999999999456,
+          "reference_mm": 24.982892719506502,
+          "actual_mm": 28.871088253554667,
+          "error_mm": -3.888195534048164
+        },
+        "referencePeak": {
+          "mm": 25.687757749487584,
+          "time_s": 0.9750000000000008
+        },
+        "actualPeak": {
+          "mm": 28.871089598273556,
+          "time_s": 1.1499999999999841
+        },
+        "tail": {
+          "reference_mm": 0.000011717354866216409,
+          "actual_mm": 3.379112574366752,
+          "error_mm": -3.379100857011886
+        },
+        "tail_span_mm": 0.0000017996283352417208,
+        "metrics": {
+          "reference_peak_mm": 25.687757749487584,
+          "actual_peak_mm": 28.871089598273556,
+          "reference_speed_peak_mm_s": 110.33528860177718,
+          "loaded_reference_mm": 24.990440239076197,
+          "loaded_actual_mm": 28.871088692743463,
+          "tail_reference_mm": 0.000011717354866216409,
+          "tail_actual_mm": 3.379112574366752,
+          "peak_error_mm": 13.536285262919456,
+          "tail_error_mm": -3.379100857011886,
+          "peak_3d_error_mm": 14.15073180660869,
+          "peak_lateral_mm": 10.74509984942207,
+          "saturated_steps": 0
+        }
+      }
+    },
+    "damping": {
+      "status": "complete",
+      "sharedInput": true,
+      "A": {
+        "after100": {
+          "time_s": 0.6000000000000004,
+          "reference_mm": 10.091885520498487,
+          "actual_mm": 1.3327361991116726,
+          "error_mm": 8.759149321386813
+        },
+        "release": {
+          "time_s": 1.4999999999999456,
+          "reference_mm": 24.997499381351997,
+          "actual_mm": 27.373307784156808,
+          "error_mm": -2.3758084028048105
+        },
+        "referencePeak": {
+          "mm": 24.997499381351997,
+          "time_s": 1.4999999999999456
+        },
+        "actualPeak": {
+          "mm": 27.373307784156808,
+          "time_s": 1.4999999999999456
+        },
+        "tail": {
+          "reference_mm": 4.089801495031783e-7,
+          "actual_mm": 3.8088956250667434,
+          "error_mm": -3.8088952160865936
+        },
+        "tail_span_mm": 0.0000038715158856561516,
+        "metrics": {
+          "reference_peak_mm": 24.997499381351997,
+          "actual_peak_mm": 27.373307784156808,
+          "reference_speed_peak_mm_s": 125.30309589091243,
+          "loaded_reference_mm": 24.992199996841844,
+          "loaded_actual_mm": 27.373306635767634,
+          "tail_reference_mm": 4.089801495031783e-7,
+          "tail_actual_mm": 3.8088956250667434,
+          "peak_error_mm": 13.87284298322326,
+          "tail_error_mm": -3.8088952160865936,
+          "peak_3d_error_mm": 14.630241942226,
+          "peak_lateral_mm": 10.807781220659606,
+          "saturated_steps": 0
+        }
+      },
+      "B": {
+        "after100": {
+          "time_s": 0.6000000000000004,
+          "reference_mm": 7.257660704337763,
+          "actual_mm": 1.1421169264863584,
+          "error_mm": 6.115543777851404
+        },
+        "release": {
+          "time_s": 1.4999999999999456,
+          "reference_mm": 24.65296454636138,
+          "actual_mm": 23.52361628081323,
+          "error_mm": 1.1293482655481482
+        },
+        "referencePeak": {
+          "mm": 24.65296454636138,
+          "time_s": 1.4999999999999456
+        },
+        "actualPeak": {
+          "mm": 23.52640534628392,
+          "time_s": 1.5039999999999452
+        },
+        "tail": {
+          "reference_mm": 0.006893889924218754,
+          "actual_mm": 6.672478740963779,
+          "error_mm": -6.665584851039555
+        },
+        "tail_span_mm": 0.000013823803657331268,
+        "metrics": {
+          "reference_peak_mm": 24.65296454636138,
+          "actual_peak_mm": 23.52640534628392,
+          "reference_speed_peak_mm_s": 85.66250217592629,
+          "loaded_reference_mm": 24.44653673781576,
+          "loaded_actual_mm": 23.292703480139473,
+          "tail_reference_mm": 0.006893889924218754,
+          "tail_actual_mm": 6.672478740963779,
+          "peak_error_mm": 9.29509448396295,
+          "tail_error_mm": -6.665584851039555,
+          "peak_3d_error_mm": 10.178696774984878,
+          "peak_lateral_mm": 9.776095513515465,
+          "saturated_steps": 0
+        }
+      }
+    }
+  }
+}

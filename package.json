@@ -5,18 +5,23 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test browser-check/test/*.test.js",
-    "dev": "vite browser-check --host 0.0.0.0",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "experiment:fr3-torque": "node experiments/fr3-torque-baseline.mjs",
     "experiment:fr3-base-map": "node experiments/derive-fr3-base-parameter-map.mjs && node experiments/render-fr3-base-parameter-derivation.mjs",
     "experiment:fr3-identify": "node experiments/fr3-excitation-identification.mjs",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 127.0.0.1",
+    "test:p0": "node --test browser-check/test/p0-runtime.test.js",
+    "test:browser": "playwright test",
+    "platform": "node scripts/start-platform.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "vite": "^8.4.5"
   },
   "dependencies": {
@@ -24,5 +29,8 @@
     "katex": "^0.19.1",
     "markdown-it": "^15.2.1",
     "three": "^0.188.0"
+  },
+  "engines": {
+    "node": "24.21.x"
   }
 }

@@ -3,3 +3,21 @@ browser-check/dist/
 
 # Local reference book is not part of the public course site
 /book.pdf
+
+# Local dependencies, test records and generated research outputs
+.venv/
+__pycache__/
+*.pyc
+/evidence/
+/test-results/
+/playwright-report/
+/simulator/dist/
+/research/results/*
+!/research/results/fr3-blind-two-step/
+/research/results/fr3-blind-two-step/*
+!/research/results/fr3-blind-two-step/geometry_template.xml
+!/research/results/fr3-frankatwin-bare/
+/research/results/fr3-frankatwin-bare/*
+!/research/results/fr3-frankatwin-bare/fr3_frankatwin_bare.xml
+.env
+.env.*
