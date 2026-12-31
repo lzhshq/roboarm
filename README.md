@@ -2,6 +2,8 @@
 
 [打开在线仿真](https://lzhshq.github.io/roboarm/) · [旧版学习站](https://lzhshq.github.io/roboarm/legacy/) · [实验操作](使用入口.md) · [学习路线](docs/学习路线.md)
 
+接手或换机：[项目约定](AGENTS.md) · [当前状态](PROJECT_STATUS.md) · [路线图](ROADMAP.md) · [架构](ARCHITECTURE.md) · [Codex 交接与验收](CODEX_HANDOFF.md)
+
 用一台七轴 Franka Research 3 学习机械臂控制。MuJoCo WASM 负责步进，Three.js 绘制模型。在线版用一个画布切换实验，切出时暂停并保留同一标签内的进度。刷新会重新加载当前实验。
 
 | 内容 | 当前能力 |
